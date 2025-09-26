@@ -1,0 +1,17 @@
+<section class="container py-5">
+  <h2 class="mb-4 fw-bold">Restoran Terdekat</h2>
+  <div class="row g-4">
+    <% data.forEach(m => { %>
+      <div class="col-md-3">
+        <div class="card merchant-card shadow-sm">
+          <img src="<%= m.imageUrl %>" class="card-img-top" alt="<%= m.name %>">
+          <div class="card-body">
+            <h5 class="card-title"><%= m.name %></h5>
+            <p class="card-text"><%= m.address %></p>
+            <a href="merchant/<%= m.id %>" class="btn btn-success btn-sm">Lihat Menu</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

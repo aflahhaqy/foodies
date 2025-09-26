@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <%- include('partial/_head') %>
+</head>
+<body>
+  <%- include('partial/_navbar') %>
+
+  <div class="container my-5">
+    <h2 class="fw-bold mb-4 text-success">Tambah Menu untuk <%= merchant.name %></h2>
+    <% if (errors) { %>
+    <% errors = errors.split(',') %>
+    <% errors.forEach(err => { %>
+        <p style="color: red;"><%= err %></p>
+    <% }) %>
+    <% } %>
+    <form action="/merchant/<%= merchant.id %>/add" method="POST" class="shadow p-4 rounded bg-light">
+      <!-- Nama Makanan -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Nama Makanan</label>
+        <input type="text" class="form-control" id="name" name="name" placeholder="Contoh: Nasi Goreng Spesial" >
+      </div>
+
+      <!-- Harga -->
+      <div class="mb-3">
+        <label for="price" class="form-label">Harga</label>
+        <input type="number" class="form-control" id="price" name="price" placeholder="Contoh: 25000" >
+      </div>
+
+      <!-- desckripsi -->
+      <div class="mb-3">
+        <div class="mb-3">
+        <label for="description" class="form-label">description</label>
+        <textarea class="form-control" id="description" name="description" rows="2" placeholder="Masukkan deskripsi merchant"></textarea>
+      </div>
+
+      <!-- URL Gambar -->
+      <div class="mb-3">
+        <label for="image" class="form-label">URL Gambar</label>
+        <input type="url" class="form-control" id="image" name="imageUrl" placeholder="https://example.com/nasi-goreng.jpg">
+      </div>
+
+      <div class="mb-3">
+        <label for="stock" class="form-label">Stock</label>
+        <input type="number" class="form-control" id="stock" name="stock" placeholder="masukan jumlah stock yang tersedia" >
+      </div>
+
+      <!-- Tombol -->
+      <div class="d-flex justify-content-between">
+        <a href="/merchant/<%= merchant.id %>" class="btn btn-secondary">Batal</a>
+        <button type="submit" class="btn btn-success" value="submit">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <%- include('partial/_footer') %>
+</body>
+</html>

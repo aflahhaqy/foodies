@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partial/_head') %>
+</head>
+<body>
+  <%- include('partial/_navbar') %>
+  <%- include('partial/_hero') %>
+  <% if (user && user.role === 'Admin') { %>
+  <div class="container my-4">
+    <a href="/add" class="btn btn-success">Add Merchant</a>
+  </div>
+  <form class="d-flex ms-auto me-3" style="max-width: 250px;" action="/" method="get">
+      <input class="form-control me-2" type="text"  name="search" placeholder="Cari restoran">
+      <button class="btn btn-outline-success" type="submit" value="submit">Cari</button>
+  </form>
+  <% } %>
+  <%- include('partial/_merchant') %>
+  <%- include('partial/_footer') %>
+</body>
+</html>

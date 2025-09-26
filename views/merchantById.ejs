@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partial/_head') %>
+</head>
+<body>
+  <%- include('partial/_navbar') %>
+
+  <section class="bg-success text-white text-center p-5">
+    <div class="container">
+      <h1 class="fw-bold"><%= data.name %></h1>
+      <p class="lead"><%= data.address %></p>
+      <img src="<%= data.imageUrl %>" class="img-fluid rounded shadow mt-3" style="max-height:300px;" alt="<%= data.name %>">
+    </div>
+  </section>
+
+  <section class="container py-5">
+    <h2 class="mb-4 fw-bold">Menu</h2>
+    <% if (user && user.role === 'Admin') { %>
+    <a href="/merchant/<%= data.id %>/add" class="btn btn-success mb-3">➕ Add Foods</a>
+    <% } %>
+    <% if (msg) { %>
+         <p style="color: red;"><%= msg %></p>
+        <% } %>
+    <!-- Form Order -->
+    <form action="/merchant/<%= data.id %>/buy" method="POST">
+      <!-- sementara hardcode customerId, kalau ada login bisa ambil dari session -->
+      <input type="hidden" name="UserProfileId" value="">
+
+      <table class="table table-bordered align-middle shadow-sm">
+        <thead class="table-light">
+          <tr class="text-center">
+            <th>Makanan/Minuman</th>
+            <th>Harga</th>
+            <th style="width: 120px;">Qty</th>
+            <% if (user && user.role === 'Admin') { %>
+            <th style="width: 200px;">Action</th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% data.Beverages.forEach((b) => { %>
+            <tr>
+              <!-- Nama + Gambar -->
+              <td>
+                <img src="<%= b.imageUrl %>" alt="<%= b.name %>" 
+                     style="height:50px; width:50px; object-fit:cover; border-radius:8px; margin-right:10px;">
+                <%= b.name %>
+              </td>
+
+              <!-- Harga -->
+              <td><%= rupiah(b.price) %></td>
+
+              <!-- Input Qty -->
+              <td>
+                <% if (b.stock > 0) { %>
+                  <input type="number"
+                         name="qty_<%= b.id %>"
+                         value="0"
+                         min="0"
+                         max="<%= b.stock %>"
+                         class="form-control text-center">
+                  <small class="text-muted">Stok: <%= b.stock %></small>
+                <% } else { %>
+                  <p class="text-danger mb-0">❌ Habis</p>
+                <% } %>
+              </td>
+
+              <!-- Action: Edit & Delete -->
+               <% if (user && user.role === 'Admin') { %>
+              <td>
+                <div class="d-flex gap-2">
+                  <a href="/merchant/<%= data.id %>/edit/<%= b.id %>" 
+                     class="btn btn-warning btn-sm w-50">Edit</a>
+                  <a href="/merchant/<%= data.id %>/delete/<%= b.id %>" 
+                     class="btn btn-danger btn-sm w-50">Delete</a>
+                </div>
+              </td>
+              <% } %>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <!-- Tombol Order -->
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success btn-lg px-5">
+          🛒 Order Sekarang
+        </button>
+      </div>
+    </form>
+  </section>
+  <%- include('partial/_footer') %>
+</body>
+</html>

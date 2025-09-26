@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partial/_head') -%>
+<body>
+
+  <div class="d-flex justify-content-center align-items-center bg-light" style="min-height: 100vh;">
+    <div class="card p-4 shadow-sm" style="width: 350px;">
+      <h1 class="text-center mb-4">Login</h1>
+      <p class="text-center text-secondary mb-4">Login dulu yaa</p>
+
+      <form method="post" action="/login">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="text" name="email" id="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" name="password" id="password" class="form-control" required>
+        </div>
+        <div class="d-grid mb-3">
+          <input type="submit" value="Login" class="btn btn-success text-white">
+        </div>
+        <div class="text-center text-secondary">
+          Belum punya akun?
+          <a href="/register" class="text-decoration-none">Register</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
